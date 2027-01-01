@@ -103,3 +103,6 @@ a
 +docs/images/request-memory-architecture.svg,0\a\0ae9a6f5699fe569a84bd8932fbfa4ed7396c2c2
 h
 8src/main/java/com/ecom/security/ChoreoUserConverter.java,e\e\ee3980294478d8368981d86301694df642713b1f
+:
+
+Dockerfile,6\6\6651ddff6eb82c840ced7c1dddee15c6e1913dd4

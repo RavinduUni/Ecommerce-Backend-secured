@@ -18,6 +18,7 @@ public interface UserMapper {
     /** Small version used inside cart lines and orders. */
     UserSummary toUserSummary(UserEntity entity);
     @Mapping(target = "id", ignore = true) // User ge ID eka update karanna epa
+    @Mapping(target = "idpSubject", ignore = true)
     @Mapping(target = "address.id", ignore = true) // Address ekak thiyenawanm eke ID eka update karanna epa
     @Mapping(target = "createdAt", ignore = true) // Created date eka update karanna epa
     @Mapping(target = "updatedAt", ignore = true) // Updated date eka auto update wena nisa meken update karanna epa

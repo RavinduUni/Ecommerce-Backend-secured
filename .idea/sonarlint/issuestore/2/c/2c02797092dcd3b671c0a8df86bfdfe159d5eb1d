@@ -1,5 +1,7 @@
 
-n
-java:S1192?"QDefine a constant instead of duplicating this literal "/api/products/**" 3 times.(³‹ã8½â—ö 4
-h
-java:S1192;"FDefine a constant instead of duplicating this literal "ADMIN" 7 times.(ÄƒƒÌùÿÿÿÿ8¾â—ö 4
+”
+java:S1192;"QDefine a constant instead of duplicating this literal "/api/products/**" 3 times.(³‹ã8½â—ö 4J$cfd7de39-82a0-484a-89ed-f130e58b145a
+
+java:S11927"FDefine a constant instead of duplicating this literal "ADMIN" 7 times.(ÄƒƒÌùÿÿÿÿ8¾â—ö 4J$89a2e213-bb99-45bc-a1ef-4a91d8d5a75f
+o
+java:S6857%",Correct this malformed property placeholder.(®œçÆ8ÌÅËƒ¬4J$ed61f7d8-58cd-4a79-af3e-fae283ef4d95

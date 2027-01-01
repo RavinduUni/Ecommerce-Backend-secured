@@ -1,25 +1,21 @@
 package com.ecom.config;
 
-import com.ecom.filter.JWTFilter;
+import com.ecom.security.ChoreoUserConverter;
 import com.ecom.security.JsonAuthHandlers;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
-import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.AuthenticationProvider;
-import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.Customizer;
-import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
-import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.oauth2.core.DelegatingOAuth2TokenValidator;
+import org.springframework.security.oauth2.core.OAuth2TokenValidator;
+import org.springframework.security.oauth2.jose.jws.SignatureAlgorithm;
+import org.springframework.security.oauth2.jwt.*;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
@@ -31,10 +27,11 @@ import java.util.List;
 @EnableWebSecurity
 public class SecurityConfig {
 
-    @Autowired
-    private UserDetailsService userDetailsService;
-    @Autowired
-    private JWTFilter jwtFilter;
+    private final ChoreoUserConverter choreoUserConverter;
+
+    public SecurityConfig(ChoreoUserConverter choreoUserConverter) {
+        this.choreoUserConverter = choreoUserConverter;
+    }
 
     /** Comma-separated list, e.g. "http://localhost:5173,https://shop.example.com". */
     @Value("${app.cors.allowed-origins:http://localhost:5173}")
@@ -52,7 +49,6 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
                         // Public
-                        .requestMatchers(HttpMethod.POST, "/api/users/login", "/api/users/register").permitAll()
                         .requestMatchers("/error", "/actuator/health").permitAll()
 
                         // Admin only
@@ -71,9 +67,31 @@ public class SecurityConfig {
                         .authenticationEntryPoint(JsonAuthHandlers.unauthorized())
                         .accessDeniedHandler(JsonAuthHandlers.forbidden()))
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
-                .authenticationProvider(daoAuthenticationProvider())
+                .oauth2ResourceServer(oauth2 -> oauth2
+                        .authenticationEntryPoint(JsonAuthHandlers.unauthorized())
+                        .accessDeniedHandler(JsonAuthHandlers.forbidden())
+                        .jwt(jwt -> jwt.jwtAuthenticationConverter(choreoUserConverter)))
                 .build();
+    }
+
+    @Bean
+    public JwtDecoder jwtDecoder(@Value("${choreo.issuer}") String issuer,
+                                 @Value("${choreo.client-id}") String clientId) {
+        // Downloads Choreo's public keys to check the token's signature
+        NimbusJwtDecoder decoder = NimbusJwtDecoder.withJwkSetUri(issuer + "/oauth2/jwks")
+                .jwsAlgorithm(SignatureAlgorithm.RS256)
+                .jwsAlgorithm(SignatureAlgorithm.ES256)
+                .validateType(false)   // we check the type ourselves below
+                .build();
+
+        List<OAuth2TokenValidator<Jwt>> checks = List.of(
+                new JwtTypeValidator("at+jwt"),      // is it an access token?
+                new JwtTimestampValidator(),         // has it expired?
+                new JwtIssuerValidator(issuer),      // did our Choreo server issue it?
+                new JwtClaimValidator<List<String>>("aud",
+                        aud -> aud != null && aud.contains(clientId)));  // is it for our app?
+        decoder.setJwtValidator(new DelegatingOAuth2TokenValidator<>(checks));
+        return decoder;
     }
 
     @Bean
@@ -94,20 +112,4 @@ public class SecurityConfig {
         return source;
     }
 
-    @Bean
-    public AuthenticationProvider daoAuthenticationProvider() {
-        DaoAuthenticationProvider provider = new DaoAuthenticationProvider(userDetailsService);
-        provider.setPasswordEncoder(passwordEncoder());
-        return provider;
-    }
-
-    @Bean
-    public BCryptPasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder(10);
-    }
-
-    @Bean
-    public AuthenticationManager authenticationManager(AuthenticationConfiguration configuration) {
-        return configuration.getAuthenticationManager();
-    }
 }

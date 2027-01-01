@@ -9,8 +9,6 @@ b
 .src/main/java/com/ecom/exception/ApiError.java,c\c\ccc1dbdb4d8834e3fdae86fc768d2f3ec2dcf489
 a
 1src/main/java/com/ecom/config/SecurityConfig.java,2\c\2c02797092dcd3b671c0a8df86bfdfe159d5eb1d
-\
-,src/main/java/com/ecom/filter/JWTFilter.java,8\1\81a37ad65b9b306aef1e558dd881e7de6802d7e9
 e
 5src/main/java/com/ecom/security/JsonAuthHandlers.java,4\1\413401e43b4b63f2bce8c08097675d3c666db29f
 e
@@ -41,8 +39,6 @@ Z
 *src/main/java/com/ecom/enums/UserRole.java,9\c\9c3587954932a6a01f4ae84a708d805d3b621ba3
 ]
 -src/main/java/com/ecom/mapper/UserMapper.java,8\8\88b1a1ee7e32a4ac0bc8f4789a78eb0013113116
-^
-.src/main/java/com/ecom/service/JWTService.java,d\4\d4117efb7e17e074a9ccc958d82c9b0ab4db27ba
 _
 /src/main/java/com/ecom/service/CartService.java,f\d\fda202e6455f8f0a769aa2c961d30a0ff01c1b12
 _
@@ -51,8 +47,6 @@ b
 2src/main/java/com/ecom/service/ProductService.java,8\7\87d562688b27aff31741c78e4b3f6d21c2a65213
 `
 0src/main/java/com/ecom/service/OrderService.java,3\3\33fa9ba6b163476b452de72df0b86bfcae5e882a
-h
-8src/main/java/com/ecom/service/MyUserDetailsService.java,8\d\8d6bbaffd84a404bdfab0783522cfb4b421f4bf2
 ^
 .src/main/java/com/ecom/mapper/OrderMapper.java,e\4\e4b27265c5aa01a1b8d555cdf38be1b2ec4bebb9
 h
@@ -77,8 +71,6 @@ f
 6src/main/java/com/ecom/service/ImageUploadService.java,4\5\459d436cd025fe6f25b99e84d93191357e464841
 ]
 -src/main/java/com/ecom/dto/UploadedImage.java,2\e\2eca8431c83f0dd75232e4ba0fbdf5fea86a82aa
-4
-.env,3\c\3c84dcdc6bbe3d7817c49dcdc327b926fea1808a
 ]
 -src/main/java/com/ecom/entity/UserEntity.java,4\e\4e7b6c1b9657fdbf8a0c8c596b160077bbe3b958
 ^
@@ -107,3 +99,7 @@ e
 5src/main/java/com/ecom/repository/UserRepository.java,3\e\3e35b6f9342bbf5669fb836cb09f9c00f462445a
 a
 1src/main/java/com/ecom/mapper/CartItemMapper.java,b\1\b15769d97b1aa3d3d06a4d50b6066333190c55c9
+[
++docs/images/request-memory-architecture.svg,0\a\0ae9a6f5699fe569a84bd8932fbfa4ed7396c2c2
+h
+8src/main/java/com/ecom/security/ChoreoUserConverter.java,e\e\ee3980294478d8368981d86301694df642713b1f

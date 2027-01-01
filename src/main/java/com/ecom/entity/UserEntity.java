@@ -33,6 +33,9 @@ public class UserEntity {
 
     private String phone;
 
+    @Column(name = "idp_subject", unique = true)
+    private String idpSubject;
+
     @Enumerated(EnumType.STRING)
     private UserRole role = UserRole.CUSTOMER;
 

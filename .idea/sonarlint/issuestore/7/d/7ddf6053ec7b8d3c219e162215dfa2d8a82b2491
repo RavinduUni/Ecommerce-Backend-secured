@@ -1,0 +1,20 @@
+
+z
+java:S1128"7Remove this unused import 'com.ecom.dto.UserPrincipal'.(À¦ˆÂ8à©¡„¬4J$171b77a5-287a-4b07-a72f-92dd89d87403
+|
+java:S1128"4Remove this unused import 'com.ecom.enums.UserRole'.(®Ÿ‹•ıÿÿÿÿ8à©¡„¬4J$8a5f93fc-aff3-4778-bbc9-38a87d7c089f
+¦
+java:S1128
+"^Remove this unused import 'org.springframework.security.authentication.AuthenticationManager'.(ğş–şÿÿÿÿ8ıî¡„¬4J$c1125c60-b032-435a-b6eb-c44fceb00680
+´
+java:S1128"lRemove this unused import 'org.springframework.security.authentication.UsernamePasswordAuthenticationToken'.(ÖÆ„Ùüÿÿÿÿ8à©¡„¬4J$cf5c6140-d859-4759-a888-54a87f25c20d
+
+java:S1128"MRemove this unused import 'org.springframework.security.core.Authentication'.(ñıÓ“8à©¡„¬4J$f413947e-a24e-4f02-8936-eef2e7a2b200
+¥
+java:S1128"]Remove this unused import 'org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder'.(åÅÚ…ûÿÿÿÿ8şî¡„¬4J$5443a203-7981-4bef-9738-e68d2d89c2d9
+v
+java:S1128".Remove this unused import 'java.util.HashMap'.(™˜”€ùÿÿÿÿ8à©¡„¬4J$46e0e2d7-7b77-479a-b3a1-def3db287a67
+r
+java:S1128"*Remove this unused import 'java.util.Map'.(¼è½Òşÿÿÿÿ8à©¡„¬4J$b16a4e39-f6c7-4400-8bf5-d8e4fd101e6c
+|
+java:S1128"4Remove this unused import 'java.util.regex.Pattern'.(Ã•…Äúÿÿÿÿ8á©¡„¬4J$62131d6d-0346-4e70-9c2f-11db3a969610

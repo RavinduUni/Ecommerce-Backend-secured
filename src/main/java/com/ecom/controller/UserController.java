@@ -41,22 +41,12 @@ public class UserController {
         return ResponseEntity.ok(userService.getUserById(id));
     }
 
-    @PostMapping("/register")
-    public ResponseEntity<Map<String, Object>> createUser(@RequestBody User user) {
-        return new ResponseEntity<>(userService.createUser(user), HttpStatus.CREATED);
-    }
-
-    @PostMapping("/login")
-    public ResponseEntity<String> login(@RequestBody User user) {
-        return new ResponseEntity<>(userService.login(user), HttpStatus.CREATED);
-    }
-
     /** Your own account, or any account for an admin. Only admins can change roles. */
     @PutMapping("/{id}")
     public ResponseEntity<String> updateUser(@PathVariable Long id, @RequestBody User updatedUser,
                                              @AuthenticationPrincipal UserPrincipal principal) {
         requireSelfOrAdmin(id, principal);
-        userService.updateUser(id, updatedUser, principal.isAdmin());
+        userService.updateUser(id, updatedUser);
         return ResponseEntity.ok("User updated successfully");
     }
 

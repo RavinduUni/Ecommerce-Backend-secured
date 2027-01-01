@@ -22,9 +22,9 @@ spring:
       max-request-size: 6MB
   datasource:
     # Secrets come from environment variables. Nothing sensitive lives in this file.
-    url: 
-    username: 
-    password: 
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
     driver-class-name: com.mysql.cj.jdbc.Driver
     hikari:
       # Database connections the app may hold. Keep (this x number of app instances)
@@ -55,12 +55,12 @@ spring:
 
 jwt:
   # Base64 string of at least 32 random bytes. Generate one with:  openssl rand -base64 32
-  secret: !
+  secret: YourSuperSecretKeyThatIsAtLeast32BytesLong123!
 
 imagekit:
   # From the ImageKit dashboard: Developer options > API keys. Keep it secret.
-  private-key: 
-  folder: 
+  private-key: ${IMAGEKIT_PRIVATE_KEY}
+  folder: ${IMAGEKIT_FOLDER}
   max-file-size-bytes: 5242880
 
 app:

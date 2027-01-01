@@ -47,8 +47,9 @@ public class CartService {
         int alreadyInCart = existing != null ? existing.getQuantity() : 0;
         int stock = product.getStockQuantity() != null ? product.getStockQuantity() : 0;
 
-        // Check the new total, not just the amount being added.
-        if (alreadyInCart + quantity > stock) {
+        // quantity would overflow to a negative total and slip past the stock check.
+        long newQuantity = (long) alreadyInCart + quantity;
+        if (newQuantity > stock) {
             throw ApiException.conflict(stock <= 0
                     ? product.getName() + " is sold out."
                     : "Only " + stock + " of " + product.getName() + " in stock.");
@@ -61,7 +62,7 @@ public class CartService {
             line.setUser(userRepository.getReferenceById(userId));
             line.setProduct(product);
         }
-        line.setQuantity(alreadyInCart + quantity);
+        line.setQuantity((int) newQuantity); // safe: newQuantity <= stock, which is an int
         line.setPrice(product.getPrice().multiply(BigDecimal.valueOf(line.getQuantity())));
         cartItemRepository.save(line);
 

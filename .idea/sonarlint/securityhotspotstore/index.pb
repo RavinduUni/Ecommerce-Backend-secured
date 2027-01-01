@@ -107,3 +107,8 @@ e
 5src/main/java/com/ecom/repository/UserRepository.java,3\e\3e35b6f9342bbf5669fb836cb09f9c00f462445a
 a
 1src/main/java/com/ecom/mapper/CartItemMapper.java,b\1\b15769d97b1aa3d3d06a4d50b6066333190c55c9
+`
+0src/main/java/com/ecom/entity/AddressEntity.java,4\4\44d1d7c488f745b784781ffbc7889c4e4e1eeb9e
+:
+
+Dockerfile,6\6\6651ddff6eb82c840ced7c1dddee15c6e1913dd4

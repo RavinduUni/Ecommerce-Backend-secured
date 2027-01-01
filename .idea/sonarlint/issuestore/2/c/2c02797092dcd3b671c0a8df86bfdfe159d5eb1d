@@ -1,5 +1,15 @@
 
-n
-java:S1192?"QDefine a constant instead of duplicating this literal "/api/products/**" 3 times.(³‹ã8½â—ö 4
-h
-java:S1192;"FDefine a constant instead of duplicating this literal "ADMIN" 7 times.(ÄƒƒÌùÿÿÿÿ8¾â—ö 4
+”
+java:S1192?"QDefine a constant instead of duplicating this literal "/api/products/**" 3 times.(³‹ã8©åÎ©£4J$feb860d8-f5d1-4dfc-a1b9-3a08b235d8d1
+
+java:S1192;"FDefine a constant instead of duplicating this literal "ADMIN" 7 times.(ÄƒƒÌùÿÿÿÿ8©åÎ©£4J$72ba0a02-4952-4bba-a888-0536475557cd
+…
+java:S6813""BRemove this field injection and use constructor injection instead.(êæÄŞ8ÅåÎ©£4J$7c4e73f8-94fc-4630-9614-225ed4102d25
+…
+java:S6813$"BRemove this field injection and use constructor injection instead.(êæÄŞ8ÅåÎ©£4J$980fac6e-39c2-4a5b-9649-9d98e8d844e0
+o
+java:S6857(",Correct this malformed property placeholder.(®œçÆ8ÊåÎ©£4J$a5ea2105-67a0-4f97-8d2a-f9859ed677b0
+
+java:S3305%"ZInject this field value directly into "securityFilterChain", the only method that uses it.(ªˆßÙ8ËåÎ©£4J$740b1fa5-bc5d-4f8d-9593-96a940da569d
+¨
+java:S3305#"`Inject this field value directly into "daoAuthenticationProvider", the only method that uses it.(ÙÍ•¯üÿÿÿÿ8ËåÎ©£4J$3d1973ad-d89a-46f1-b49c-b8cfe07a2021

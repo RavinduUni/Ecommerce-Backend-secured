@@ -1,15 +1,15 @@
 
 ”
-java:S1192?"QDefine a constant instead of duplicating this literal "/api/products/**" 3 times.(³‹ã8©åÎ©£4J$feb860d8-f5d1-4dfc-a1b9-3a08b235d8d1
+java:S1192@"QDefine a constant instead of duplicating this literal "/api/products/**" 3 times.(³‹ã8İÜ´“­4J$5aa83f42-2287-4022-a76e-bf2eb15e83bf
 
-java:S1192;"FDefine a constant instead of duplicating this literal "ADMIN" 7 times.(ÄƒƒÌùÿÿÿÿ8©åÎ©£4J$72ba0a02-4952-4bba-a888-0536475557cd
+java:S1192<"FDefine a constant instead of duplicating this literal "ADMIN" 7 times.(ÄƒƒÌùÿÿÿÿ8ŞÜ´“­4J$50c16898-275c-44b2-b3cd-bf068c2b5daf
 …
-java:S6813""BRemove this field injection and use constructor injection instead.(êæÄŞ8ÅåÎ©£4J$7c4e73f8-94fc-4630-9614-225ed4102d25
+java:S6813""BRemove this field injection and use constructor injection instead.(êæÄŞ8ïÜ´“­4J$9bd2b40c-d55a-44d5-80d2-36c8d954ada2
 …
-java:S6813$"BRemove this field injection and use constructor injection instead.(êæÄŞ8ÅåÎ©£4J$980fac6e-39c2-4a5b-9649-9d98e8d844e0
+java:S6813$"BRemove this field injection and use constructor injection instead.(êæÄŞ8ğÜ´“­4J$07613756-3045-4ee3-9d95-42b0865bc01f
 o
-java:S6857(",Correct this malformed property placeholder.(®œçÆ8ÊåÎ©£4J$a5ea2105-67a0-4f97-8d2a-f9859ed677b0
+java:S6857(",Correct this malformed property placeholder.(®œçÆ8ñÜ´“­4J$0ed83d9b-082b-4988-8129-c93bfc7c1ecc
 
-java:S3305%"ZInject this field value directly into "securityFilterChain", the only method that uses it.(ªˆßÙ8ËåÎ©£4J$740b1fa5-bc5d-4f8d-9593-96a940da569d
+java:S3305%"ZInject this field value directly into "securityFilterChain", the only method that uses it.(ªˆßÙ8òÜ´“­4J$99c8ec2e-4865-4a42-9094-5ad7ed0cc01d
 ¨
-java:S3305#"`Inject this field value directly into "daoAuthenticationProvider", the only method that uses it.(ÙÍ•¯üÿÿÿÿ8ËåÎ©£4J$3d1973ad-d89a-46f1-b49c-b8cfe07a2021
+java:S3305#"`Inject this field value directly into "daoAuthenticationProvider", the only method that uses it.(ÙÍ•¯üÿÿÿÿ8òÜ´“­4J$6a6e60a5-2f01-426b-8dc3-dab8abfc580b

@@ -54,6 +54,7 @@ public class SecurityConfig {
                         // Public
                         .requestMatchers(HttpMethod.POST, "/api/users/login", "/api/users/register").permitAll()
                         .requestMatchers("/error", "/actuator/health").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/payments/webhook").permitAll()
 
                         // Admin only
                         .requestMatchers("/actuator/**", "/api/system/**").hasRole("ADMIN")

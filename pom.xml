@@ -101,6 +101,14 @@
             <version>3.7.1</version>
         </dependency>
 
+        <!-- Stripe payments: https://docs.stripe.com/payments/checkout -->
+        <dependency>
+            <groupId>com.stripe</groupId>
+            <artifactId>stripe-java</artifactId>
+            <version>35.0.0</version>
+        </dependency>
+
+
         <!-- Database migrations -->
         <dependency>
             <groupId>org.springframework.boot</groupId>

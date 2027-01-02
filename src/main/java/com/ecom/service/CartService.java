@@ -3,6 +3,7 @@ package com.ecom.service;
 import com.ecom.dto.CartItem;
 import com.ecom.entity.CartItemEntity;
 import com.ecom.entity.ProductEntity;
+import com.ecom.entity.UserEntity;
 import com.ecom.exception.ApiException;
 import com.ecom.mapper.CartItemMapper;
 import com.ecom.repository.CartItemRepository;
@@ -96,4 +97,21 @@ public class CartService {
     public void clearCart(Long userId) {
         cartItemRepository.deleteAllByUserId(userId);
     }
+
+
+    /** Returns a cancelled order's item to the cart. Checkout checks the stock again. */
+    @Transactional
+    public void putBack(UserEntity user, ProductEntity product, int quantity) {
+        CartItemEntity line = cartItemRepository.findByUserIdAndProductId(user.getId(), product.getId()).orElse(null);
+        if (line == null) {
+            line = new CartItemEntity();
+            line.setUser(user);
+            line.setProduct(product);
+            line.setQuantity(0);
+        }
+        line.setQuantity(line.getQuantity() + quantity);
+        line.setPrice(product.getPrice().multiply(BigDecimal.valueOf(line.getQuantity())));
+        cartItemRepository.save(line);
+    }
+
 }
